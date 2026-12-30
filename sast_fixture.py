@@ -55,7 +55,7 @@ def ssrf():
 def unsafe_deserialization():
     # EXPECT CWE-502: untrusted deserialization (two findings)
     a = pickle.loads(request.data)
-    b = yaml.load(request.data, Loader=yaml.Loader)
+    b = yaml.safe_load(request.data)
     return f"{a} {b}"
 
 
