@@ -30,7 +30,8 @@ def sql_injection():
 def command_injection():
     host = request.args.get("host", "")
     # EXPECT CWE-78: OS command injection
-    return subprocess.check_output("ping -c 1 " + host, shell=True)
+        # FIXED CWE-78: no shell, host passed as a separate argument
+    return subprocess.check_output(["ping", "-c", "1", "--", host])
 
 
 @bp.route("/file")
